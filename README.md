@@ -55,6 +55,32 @@ The script installs build dependencies, clones the OXCE source, builds it under
 
 Expected result: OpenXcom Extended reaches the main menu.
 
+## Fullscreen / native resolution
+
+OpenXcom Extended reads display settings from `options.cfg`. Configure it to
+start fullscreen at the Mac display size:
+
+```sh
+./scripts/configure-fullscreen.sh
+```
+
+The script writes:
+
+```text
+fullscreen=1
+displayWidth=<width>
+displayHeight=<height>
+```
+
+to:
+
+```text
+~/Library/Application Support/OpenXcom/options.cfg
+```
+
+It detects the first macOS display resolution when possible and falls back to
+`1920x1080`. Override with `FULLSCREEN_WIDTH` and `FULLSCREEN_HEIGHT`.
+
 ## Known caveats
 
 | Caveat | Current state |
