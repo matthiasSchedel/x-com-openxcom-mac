@@ -55,6 +55,37 @@ The script installs build dependencies, clones the OXCE source, builds it under
 
 Expected result: OpenXcom Extended reaches the main menu.
 
+## HD / Modern Resolution Path
+
+OXCE is already the modern engine route. Keep the v1 source build and edit the
+OpenXcom `options.cfg` display settings for a larger window or fullscreen:
+
+| Setting | Purpose |
+|---|---|
+| `displayWidth` / `displayHeight` | Output resolution in pixels. OpenXcom scales the base resolution to this size. |
+| `fullscreen` | Use fullscreen instead of a window. Windowed is safer on macOS. |
+| `keepAspectRatio` | Letterbox rather than stretch if the display shape differs. |
+| `useHQXFilter` / `useScaleFilter` | Optional smoothing; leave off for crisp pixels. |
+
+Source: UFOpaedia's OpenXcom video/options documentation:
+<https://www.ufopaedia.org/index.php/Video_Options_(OpenXcom)> and
+<https://www.ufopaedia.org/index.php?title=Options_(OpenXcom)>.
+
+Apply a 1920x1080 windowed high-res config:
+
+```sh
+./scripts/hd-setup.sh 1920 1080
+```
+
+For a Retina fullscreen experiment:
+
+```sh
+FULLSCREEN=true ./scripts/hd-setup.sh 3840 2160
+```
+
+This only edits `~/Library/Application Support/OpenXcom/options.cfg`; it does
+not touch game data or the OXCE source build.
+
 ## Known caveats
 
 | Caveat | Current state |
@@ -72,6 +103,7 @@ Expected result: OpenXcom Extended reaches the main menu.
 |-- screenshots/
 |   `-- main-menu.png
 `-- scripts/
+    |-- hd-setup.sh
     `-- setup.sh
 ```
 
